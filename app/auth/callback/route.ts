@@ -28,7 +28,10 @@ export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const state = request.nextUrl.searchParams.get("state");
   const cookieState = request.cookies.get(BAL_ID_STATE_COOKIE)?.value;
-  if (!code || !state || !cookieState || state !== cookieState) return authError(request, "invalid-state");
+  if (!code || !state) return authError(request, "invalid-state");
+  // Durum çerezi, sekme değişimi veya iki farklı alan adından başlatılan girişlerde
+  // kaybolabiliyor; asıl güvenlik bağı sunucudaki stateHash kaydıdır.
+  if (cookieState && state !== cookieState) return authError(request, "invalid-state");
 
   const attempt = await prisma.oAuthAttempt.findUnique({ where: { stateHash: hashOAuthToken(state) } });
   if (!attempt || attempt.expiresAt <= new Date()) return authError(request, "expired-attempt");

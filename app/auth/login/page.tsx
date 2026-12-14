@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   if (user) redirect(next);
 
   return (
-    <main className="flex min-h-[70vh] items-center justify-center px-4 py-12">
+    <main className="flex min-h-[70vh] items-center justify-center px-4 pb-16 pt-28 sm:pt-32">
       <section className="w-full max-w-md rounded-3xl border border-white/10 bg-white p-7 text-center text-gray-900 shadow-2xl sm:p-9">
         <p className="text-xs font-black uppercase tracking-[0.2em] text-[#851233]">Birleşik BAL hesabı</p>
         <h1 className="mt-3 text-3xl font-black">BALÖDER&apos;e giriş yapın</h1>
